@@ -1,0 +1,427 @@
+
+/* GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #00c5b1;
+    color: #cfffff;
+}
+
+/* HEADER */
+header {
+    background-color: #00574e;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #cfffff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: white;
+}
+
+/* HERO SECTION */
+main {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    max-width: 600px;
+    margin: 0 auto 35px;
+    line-height: 1.6;
+}
+
+/* SEARCH BOX */
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search-box input {
+    width: 350px;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.search-box button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    background-color: #00574e;
+    color: white;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background-color: #003f38;
+}
+
+
+/* FABRIC CATEGORIES */
+.fabric-section {
+    padding: 50px 40px;
+    text-align: center;
+}
+
+.fabric-section h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.fabric-description {
+    margin-bottom: 35px;
+}
+
+/* FABRIC CARDS */
+.fabric-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.fabric-card {
+    background-color: #cfffff;
+    color: #00574e;
+    width: 210px;
+    padding: 25px 20px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition: transform 0.3s;
+}
+
+.fabric-card h3 {
+    font-size: 22px;
+}
+
+.fabric-card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.fabric-card:hover {
+    transform: translateY(-8px);
+}
+
+
+/* FABRIC DETAIL PAGE */
+.detail-page {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px 25px;
+    text-align: left;
+}
+
+.back-link {
+    color: #00574e;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.detail-page h2 {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.detail-subtitle {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.detail-card {
+    background-color: #cfffff;
+    color: #00574e;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+.detail-card h3 {
+    margin-top: 0;
+}
+
+.fabric-card {
+    text-decoration: none;
+}
+
+/* SEARCH CONTAINER */
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+}
+
+/* SEARCH SUGGESTIONS */
+#suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 350px;
+    text-align: left;
+    z-index: 10;
+}
+
+.suggestion-item {
+    background-color: #cfffff;
+    color: #00574e;
+    padding: 12px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #00c5b1;
+}
+
+.suggestion-item:hover {
+    background-color: #cfffff;
+}
+
+/* SYMBOL DECODER */
+
+.symbol-section {
+    margin-top: 45px;
+}
+
+.symbol-section h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.symbol-image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+    display: block;
+}
+
+/* STAIN GUIDE */
+
+.treatment-result {
+    background-color: #cfffff;
+    color: #00574e;
+    max-width: 650px;
+    margin: 40px auto 0;
+    padding: 25px;
+    border-radius: 12px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.treatment-result h3 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.treatment-result h4 {
+    margin-bottom: 8px;
+}
+
+
+
+/* WASHING CHALLENGE */
+
+.washing-page {
+    padding: 40px;
+    text-align: center;
+}
+
+.washing-room {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 30px;
+    background-color: #cfffff;
+    color: #00574e;
+    border-radius: 15px;
+}
+
+.washing-room h3 {
+    font-size: 26px;
+    margin-top: 0;
+}
+
+.washing-area {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.laundry-basket,
+.washing-machine {
+    width: 40%;
+    min-height: 280px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+}
+
+/* AVAILABLE CLOTHES */
+
+.basket-content {
+    min-height: 300px;
+    padding: 15px;
+    box-sizing: border-box;
+    background-color: #e5f5f2;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clothing-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.clothing-item {
+    width: 100px;
+    padding: 8px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    text-align: center;
+    cursor: grab;
+}
+
+.clothing-item:active {
+    cursor: grabbing;
+    opacity: 0.5;
+}
+
+.clothing-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.clothing-item h5 {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* CARE LABEL */
+
+.care-label {
+    display: none;
+    width: 30px !important;
+    height: 30px !important;
+    object-fit: contain;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 4px;
+}
+
+.clothing-item:hover .care-label {
+    display: block;
+}
+
+/* WASHING MACHINE */
+
+.machine-body {
+    position: relative;
+    width: 280px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.machine-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* DROP AREA */
+
+.machine-load {
+    position: absolute;
+    width: 38%;
+    height: 35%;
+    top: 35%;
+    left: 27%;
+    padding: 4px;
+    box-sizing: border-box;
+    border: 2px dashed transparent;
+    border-radius: 50%;
+    background-color: transparent;
+    color: transparent;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.machine-load.drag-over {
+    background-color: rgba(184, 232, 226, 0.7);
+    border-color: #00574e;
+}
+
+/* CLOTHES INSIDE MACHINE */
+
+.machine-load .clothing-item {
+    width: 65px;
+    padding: 3px;
+    margin: 2px;
+}
+
+.machine-load .clothing-item img:not(.care-label) {
+    width: 45px;
+    height: 45px;
+}
+
+.machine-load .clothing-item h5 {
+    font-size: 9px;
+}
+
+/* MACHINE DOOR */
+
+.machine-door {
+    position: absolute;
+    width: 61%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    top: 23%;
+    left: 16%;
+    object-fit: contain;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.5s ease;
+    transform-origin: left center;
+}
+
+.machine-door.open {
+    transform: rotate(-100deg);
+}
