@@ -68,10 +68,11 @@ $fabric = getFabricDetails($fabrics, $type);
 
         <a href="index.php" class="back-link">← Back to Home</a>
 
+        <?php 
         // MODUL 2: PENGKONDISIAN
         // Tampilkan detail bahan pakaian
         // Tampilkan pesan Fabric Not Found
-        <?php if ($fabric !== null) { ?>
+        if ($fabric !== null) { ?>
 
             <h2><?= escapeHTML($fabric["name"]) ?></h2>
 
