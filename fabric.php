@@ -38,8 +38,6 @@ function displayCharacteristics(array $characteristics): void {
 // Mengambil pilihan bahan dari URL.
 $type = strtolower(trim($_GET["type"] ?? "cotton"));
 
-// MODUL 2: PERCABANGAN
-// Memanggil function untuk mendapatkan data bahan.
 $fabric = getFabricDetails($fabrics, $type);
 
 ?>
@@ -70,6 +68,9 @@ $fabric = getFabricDetails($fabrics, $type);
 
         <a href="index.php" class="back-link">← Back to Home</a>
 
+        // MODUL 2: PENGKONDISIAN
+        // Tampilkan detail bahan pakaian
+        // Tampilkan pesan Fabric Not Found
         <?php if ($fabric !== null) { ?>
 
             <h2><?= escapeHTML($fabric["name"]) ?></h2>

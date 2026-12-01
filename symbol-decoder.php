@@ -11,7 +11,7 @@ function escapeSymbolHTML(string $text): string {
     return htmlspecialchars($text, ENT_QUOTES, "UTF-8");
 }
 
-// MODUL 2: PERCABANGAN
+// MODUL 2: PENGKONDISIAN
 // Memastikan data simbol tersedia.
 $hasSymbols = isset($careSymbols) && !empty($careSymbols);
 
@@ -74,8 +74,8 @@ $hasSymbols = isset($careSymbols) && !empty($careSymbols);
                             <div class="fabric-card">
 
                                 <?php
-                                
-                                // MODUL 2: PERCABANGAN
+
+                                // MODUL 2: PENGKONDISIAN
                                 // Gambar hanya ditampilkan jika tersedia.
                                 if (!empty($item["image"])) {
                                 ?>

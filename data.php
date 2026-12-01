@@ -1,7 +1,7 @@
 <?php
 
 // CLOTHCARE - DATA STORAGE
-// MODUL 1: VARIABEL, TIPE DATA, DAN ARRAY
+// MODUL 1: VARIABEL, TIPE DATA, ARRAY
 // Menyimpan data jenis bahan pakaian.
 $fabrics = [
     "cotton" => [

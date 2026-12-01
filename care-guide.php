@@ -11,7 +11,7 @@ require_once "data.php";
 $type = strtolower(trim($_GET["fabric"] ?? ""));
 
 
-// MODUL 2: PERCABANGAN
+// MODUL 2: PENGKONDISIAN
 // Memeriksa apakah bahan yang dipilih tersedia.
 if (isset($fabrics[$type])) {
     $selectedFabric = $fabrics[$type];
@@ -88,8 +88,8 @@ function escapeCareHTML(string $text): string {
     </form>
 
     <?php
-    
-    // MODUL 2: PERCABANGAN
+
+    // MODUL 2: PENGKONDISIAN
     // Menampilkan panduan sesuai bahan yang dipilih.
     if ($selectedFabric !== null) {
     ?>

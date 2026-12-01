@@ -16,7 +16,7 @@ function escapeStainHTML(string $text): string {
 $selectedStain = strtolower(trim($_GET["stain"] ?? ""));
 $selectedFabric = strtolower(trim($_GET["fabric"] ?? ""));
 
-// MODUL 2: PERCABANGAN
+// MODUL 2: PENGKONDISIAN
 // Menyiapkan variabel hasil penanganan noda.
 $treatment = null;
 
@@ -109,8 +109,8 @@ if (
 
 
         <?php
-        
-        // MODUL 2: PERCABANGAN
+
+        // MODUL 2: PENGKONDISIAN
         // Menampilkan hasil jika kombinasi pilihan tersedia.
         if ($treatment !== null) {
         ?>

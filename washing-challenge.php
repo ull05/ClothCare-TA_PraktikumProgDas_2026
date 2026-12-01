@@ -198,7 +198,7 @@ door.addEventListener("click", function() {
     doorStatus.textContent = doorOpen ? "Door: Open" : "Door: Closed";
 });
 
-// MODUL 3: LOOP
+// MODUL 3: PERULANGAN
 // DRAG AND DROP
 clothes.forEach(cloth => {
     cloth.addEventListener("dragstart", function(event) {
