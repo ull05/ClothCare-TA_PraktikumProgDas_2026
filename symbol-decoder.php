@@ -1,6 +1,20 @@
-
 <?php
-include "data.php";
+
+// CLOTHCARE - SYMBOL DECODER
+// Mengambil data simbol perawatan.
+require_once "data.php";
+
+// MODUL 4: FUNCTION
+// Function dengan return value.
+// Mengamankan teks sebelum ditampilkan ke HTML.
+function escapeSymbolHTML(string $text): string {
+    return htmlspecialchars($text, ENT_QUOTES, "UTF-8");
+}
+
+// MODUL 2: PERCABANGAN
+// Memastikan data simbol tersedia.
+$hasSymbols = isset($careSymbols) && !empty($careSymbols);
+
 ?>
 
 <!DOCTYPE html>
@@ -35,45 +49,70 @@ include "data.php";
             Understand the meaning of clothing care label symbols.
         </p>
 
-        <?php foreach ($careSymbols as $category) { ?>
+        <?php if ($hasSymbols) { ?>
 
-            <section class="symbol-section">
+            <?php
 
-                <h2><?= htmlspecialchars($category["category"]) ?></h2>
+            // MODUL 3: PERULANGAN
+            // Menampilkan setiap kategori simbol.
+            foreach ($careSymbols as $category) {
+            ?>
 
-                <div class="fabric-container">
+                <section class="symbol-section">
 
-                    <?php foreach ($category["symbols"] as $item) { ?>
+                    <h2><?= escapeSymbolHTML($category["category"]) ?></h2>
 
-                        <div class="fabric-card">
+                    <div class="fabric-container">
 
-                            <?php if (!empty($item["image"])) { ?>
-                                <img
-                                    src="<?= htmlspecialchars($item["image"]) ?>"
-                                    alt="<?= htmlspecialchars($item["symbol"]) ?>"
-                                    class="symbol-image"
-                                >
-                            <?php } ?>
+                        <?php
 
-                            <h3><?= htmlspecialchars($item["symbol"]) ?></h3>
+                        // MODUL 3: PERULANGAN BERTINGKAT
+                        // Menampilkan setiap simbol dalam kategori.
+                        foreach ($category["symbols"] as $item) {
+                        ?>
 
-                            <p>
-                                <strong>
-                                    <?= htmlspecialchars($item["meaning"]) ?>
-                                </strong>
-                            </p>
+                            <div class="fabric-card">
 
-                            <p>
-                                <?= htmlspecialchars($item["description"]) ?>
-                            </p>
+                                <?php
+                                
+                                // MODUL 2: PERCABANGAN
+                                // Gambar hanya ditampilkan jika tersedia.
+                                if (!empty($item["image"])) {
+                                ?>
 
-                        </div>
+                                    <img
+                                        src="<?= escapeSymbolHTML($item["image"]) ?>"
+                                        alt="<?= escapeSymbolHTML($item["symbol"]) ?>"
+                                        class="symbol-image"
+                                    >
 
-                    <?php } ?>
+                                <?php } ?>
 
-                </div>
+                                <h3><?= escapeSymbolHTML($item["symbol"]) ?></h3>
 
-            </section>
+                                <p>
+                                    <strong>
+                                        <?= escapeSymbolHTML($item["meaning"]) ?>
+                                    </strong>
+                                </p>
+
+                                <p>
+                                    <?= escapeSymbolHTML($item["description"]) ?>
+                                </p>
+
+                            </div>
+
+                        <?php } ?>
+
+                    </div>
+
+                </section>
+
+            <?php } ?>
+
+        <?php } else { ?>
+
+            <p>Care symbols are currently unavailable.</p>
 
         <?php } ?>
 

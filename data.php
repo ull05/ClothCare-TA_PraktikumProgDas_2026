@@ -1,5 +1,8 @@
 <?php
 
+// CLOTHCARE - DATA STORAGE
+// MODUL 1: VARIABEL, TIPE DATA, DAN ARRAY
+// Menyimpan data jenis bahan pakaian.
 $fabrics = [
     "cotton" => [
         "name" => "Cotton",
@@ -54,8 +57,8 @@ $fabrics = [
     ]
 ];
 
-
-
+// MODUL 1: ARRAY 
+// Menyimpan kategori dan informasi simbol perawatan pakaian.
 $careSymbols = [
     [
         "category" => "Washing",
@@ -192,7 +195,8 @@ $careSymbols = [
     ], 
 ];
 
-
+// MODUL 1: ARRAY
+// Menyimpan jenis noda dan panduan penanganannya berdasarkan jenis bahan pakaian.
 $stains = [
     "coffee" => [
         "name" => "Coffee",
@@ -254,6 +258,5 @@ $stains = [
         ]
     ]
 ];
-
 
 ?>

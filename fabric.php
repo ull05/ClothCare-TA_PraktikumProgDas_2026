@@ -1,17 +1,46 @@
 <?php
 
-// 1. MENGAMBIL DATA FABRIC
-include "data.php";
+// CLOTHCARE - FABRIC DETAIL
+// Mengambil data bahan pakaian.
+require_once "data.php";
 
-// 2. MENGAMBIL PILIHAN PENGGUNA
+// MODUL 4: FUNCTION
+// Function dengan return value.
+// Mengambil informasi bahan berdasarkan key yang dipilih.
+function getFabricDetails(array $fabrics, string $type): ?array {
+    if (isset($fabrics[$type])) {
+        return $fabrics[$type];
+    }
+
+    return null;
+}
+
+// Function dengan return value.
+// Mengamankan teks sebelum ditampilkan ke halaman HTML.
+function escapeHTML(string $text): string {
+    return htmlspecialchars($text, ENT_QUOTES, "UTF-8");
+}
+
+// Function tanpa return value (void).
+// Menampilkan daftar karakteristik bahan pakaian.
+function displayCharacteristics(array $characteristics): void {
+    echo "<ul>";
+
+    // MODUL 3: PERULANGAN
+    foreach ($characteristics as $item) {
+        echo "<li>" . escapeHTML($item) . "</li>";
+    }
+
+    echo "</ul>";
+}
+
+// MODUL 1: VARIABEL
+// Mengambil pilihan bahan dari URL.
 $type = strtolower(trim($_GET["type"] ?? "cotton"));
 
-// 3. CONDITIONAL
-if (isset($fabrics[$type])) {
-    $fabric = $fabrics[$type];
-} else {
-    $fabric = null;
-}
+// MODUL 2: PERCABANGAN
+// Memanggil function untuk mendapatkan data bahan.
+$fabric = getFabricDetails($fabrics, $type);
 
 ?>
 
@@ -43,39 +72,39 @@ if (isset($fabrics[$type])) {
 
         <?php if ($fabric !== null) { ?>
 
-            <h2><?= htmlspecialchars($fabric["name"]) ?></h2>
+            <h2><?= escapeHTML($fabric["name"]) ?></h2>
 
             <p class="detail-subtitle">
-                Learn how to take care of your <?= htmlspecialchars($fabric["name"]) ?> clothes.
+                Learn how to take care of your <?= escapeHTML($fabric["name"]) ?> clothes.
             </p>
 
             <section class="detail-card">
-                <h3>About <?= htmlspecialchars($fabric["name"]) ?></h3>
-                <p><?= htmlspecialchars($fabric["description"]) ?></p>
+                <h3>About <?= escapeHTML($fabric["name"]) ?></h3>
+                <p><?= escapeHTML($fabric["description"]) ?></p>
             </section>
 
             <section class="detail-card">
                 <h3>Fabric Characteristics</h3>
-                <ul>
-                    <?php foreach ($fabric["characteristics"] as $item) { ?>
-                        <li><?= htmlspecialchars($item) ?></li>
-                    <?php } ?>
-                </ul>
+
+                <?php
+                    displayCharacteristics($fabric["characteristics"]);
+                ?>
+
             </section>
 
             <section class="detail-card">
                 <h3>Washing Guide</h3>
-                <p><?= htmlspecialchars($fabric["washing"]) ?></p>
+                <p><?= escapeHTML($fabric["washing"]) ?></p>
             </section>
 
             <section class="detail-card">
                 <h3>Drying Guide</h3>
-                <p><?= htmlspecialchars($fabric["drying"]) ?></p>
+                <p><?= escapeHTML($fabric["drying"]) ?></p>
             </section>
 
             <section class="detail-card">
                 <h3>Ironing Guide</h3>
-                <p><?= htmlspecialchars($fabric["ironing"]) ?></p>
+                <p><?= escapeHTML($fabric["ironing"]) ?></p>
             </section>
 
         <?php } else { ?>

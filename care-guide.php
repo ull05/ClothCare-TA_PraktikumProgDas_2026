@@ -1,13 +1,30 @@
 <?php
-include "data.php";
 
+// CLOTHCARE - CARE GUIDE
+// Mengambil data bahan dan function dari data.php
+// Function didefinisikan di fabric.php pada implementasi sebelumnya.
+require_once "data.php";
+
+
+// MODUL 1: VARIABEL
+// Mengambil pilihan bahan dari URL.
 $type = strtolower(trim($_GET["fabric"] ?? ""));
 
+
+// MODUL 2: PERCABANGAN
+// Memeriksa apakah bahan yang dipilih tersedia.
 if (isset($fabrics[$type])) {
     $selectedFabric = $fabrics[$type];
 } else {
     $selectedFabric = null;
 }
+
+// Function lokal untuk mengamankan teks HTML.
+// Tidak mendefinisikan ulang function dari fabric.php.
+function escapeCareHTML(string $text): string {
+    return htmlspecialchars($text, ENT_QUOTES, "UTF-8");
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -33,83 +50,95 @@ if (isset($fabrics[$type])) {
     </nav>
 </header>
 
-    <main class="detail-page">
+<main class="detail-page">
 
-        <a href="index.php" class="back-link">← Back to Home</a>
+    <a href="index.php" class="back-link">← Back to Home</a>
 
-        <h2>Clothing Care Guide</h2>
+    <h2>Clothing Care Guide</h2>
 
-        <p class="detail-subtitle">
-            Learn the basic ways to take care of your clothes.
-        </p>
+    <p class="detail-subtitle">
+        Learn the basic ways to take care of your clothes.
+    </p>
 
-        <form action="care-guide.php" method="GET">
+    <form action="care-guide.php" method="GET">
 
-            <label for="fabric">Choose Fabric Type:</label>
+        <label for="fabric">Choose Fabric Type:</label>
 
-            <select name="fabric" id="fabric">
-                <option value="">Select a fabric</option>
+        <select name="fabric" id="fabric">
+            <option value="">Select a fabric</option>
 
-                <?php foreach ($fabrics as $key => $item) { ?>
-                    <option value="<?= htmlspecialchars($key) ?>"
-                        <?= ($type === $key) ? "selected" : "" ?>>
-                        <?= htmlspecialchars($item["name"]) ?>
-                    </option>
-                <?php } ?>
+            <?php
 
-            </select>
+            // MODUL 3: PERULANGAN
+            // Menampilkan seluruh pilihan bahan dari array.
+            foreach ($fabrics as $key => $item) {
+            ?>
 
-            <button type="submit">Show Guide</button>
+                <option value="<?= escapeCareHTML($key) ?>"
+                    <?= ($type === $key) ? "selected" : "" ?>>
+                    <?= escapeCareHTML($item["name"]) ?>
+                </option>
 
-        </form>
+            <?php } ?>
 
-        <?php if ($selectedFabric !== null) { ?>
+        </select>
 
-            <h2><?= htmlspecialchars($selectedFabric["name"]) ?> Care Guide</h2>
+        <button type="submit">Show Guide</button>
 
-            <div class="fabric-container">
+    </form>
 
-                <div class="fabric-card">
-                    <h3>Washing Guide</h3>
-                    <p><?= htmlspecialchars($selectedFabric["washing"]) ?></p>
-                </div>
+    <?php
+    
+    // MODUL 2: PERCABANGAN
+    // Menampilkan panduan sesuai bahan yang dipilih.
+    if ($selectedFabric !== null) {
+    ?>
 
-                <div class="fabric-card">
-                    <h3>Drying Guide</h3>
-                    <p><?= htmlspecialchars($selectedFabric["drying"]) ?></p>
-                </div>
+        <h2><?= escapeCareHTML($selectedFabric["name"]) ?> Care Guide</h2>
 
-                <div class="fabric-card">
-                    <h3>Ironing Guide</h3>
-                    <p><?= htmlspecialchars($selectedFabric["ironing"]) ?></p>
-                </div>
+        <div class="fabric-container">
 
+            <div class="fabric-card">
+                <h3>Washing Guide</h3>
+                <p><?= escapeCareHTML($selectedFabric["washing"]) ?></p>
             </div>
 
-        <?php } else { ?>
-
-            <div class="fabric-container">
-
-                <div class="fabric-card">
-                    <h3>Washing Guide</h3>
-                    <p>Learn how to wash clothes properly based on their fabric type.</p>
-                </div>
-
-                <div class="fabric-card">
-                    <h3>Drying Guide</h3>
-                    <p>Discover the right ways to dry clothes and maintain fabric quality.</p>
-                </div>
-
-                <div class="fabric-card">
-                    <h3>Ironing Guide</h3>
-                    <p>Understand the proper ironing temperature for different fabrics.</p>
-                </div>
-
+            <div class="fabric-card">
+                <h3>Drying Guide</h3>
+                <p><?= escapeCareHTML($selectedFabric["drying"]) ?></p>
             </div>
 
-        <?php } ?>
+            <div class="fabric-card">
+                <h3>Ironing Guide</h3>
+                <p><?= escapeCareHTML($selectedFabric["ironing"]) ?></p>
+            </div>
 
-    </main>
+        </div>
+
+    <?php } else { ?>
+
+        <div class="fabric-container">
+
+            <div class="fabric-card">
+                <h3>Washing Guide</h3>
+                <p>Learn how to wash clothes properly based on their fabric type.</p>
+            </div>
+
+            <div class="fabric-card">
+                <h3>Drying Guide</h3>
+                <p>Discover the right ways to dry clothes and maintain fabric quality.</p>
+            </div>
+
+            <div class="fabric-card">
+                <h3>Ironing Guide</h3>
+                <p>Understand the proper ironing temperature for different fabrics.</p>
+            </div>
+
+        </div>
+
+    <?php } ?>
+
+</main>
 
 </body>
 </html>

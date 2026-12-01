@@ -1,17 +1,34 @@
 <?php
-include "data.php";
 
-$selectedStain = $_GET["stain"] ?? "";
-$selectedFabric = $_GET["fabric"] ?? "";
+// CLOTHCARE - STAIN GUIDE
+// Mengambil data bahan dan noda.
+require_once "data.php";
 
+// MODUL 4: FUNCTION
+// Function dengan return value.
+// Mengamankan teks sebelum ditampilkan ke HTML.
+function escapeStainHTML(string $text): string {
+    return htmlspecialchars($text, ENT_QUOTES, "UTF-8");
+}
+
+// MODUL 1: VARIABEL
+// Mengambil pilihan noda dan bahan dari URL.
+$selectedStain = strtolower(trim($_GET["stain"] ?? ""));
+$selectedFabric = strtolower(trim($_GET["fabric"] ?? ""));
+
+// MODUL 2: PERCABANGAN
+// Menyiapkan variabel hasil penanganan noda.
 $treatment = null;
 
+// Memeriksa apakah pilihan noda dan bahan tersedia.
 if (
     isset($stains[$selectedStain]) &&
-    isset($fabrics[$selectedFabric])
+    isset($fabrics[$selectedFabric]) &&
+    isset($stains[$selectedStain]["treatment"][$selectedFabric])
 ) {
     $treatment = $stains[$selectedStain]["treatment"][$selectedFabric];
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -38,6 +55,7 @@ if (
     </header>
 
     <main>
+
         <h2>Stain Guide</h2>
         <p>Find the right way to treat stains based on your fabric type.</p>
 
@@ -48,12 +66,19 @@ if (
             <select name="stain" id="stain">
                 <option value="">Select a stain</option>
 
-                <?php foreach ($stains as $key => $item) : ?>
-                    <option value="<?= $key ?>"
+                <?php
+
+                // MODUL 3: PERULANGAN
+                // Menampilkan seluruh pilihan noda.
+                foreach ($stains as $key => $item) {
+                ?>
+
+                    <option value="<?= escapeStainHTML($key) ?>"
                         <?= ($selectedStain === $key) ? "selected" : "" ?>>
-                        <?= htmlspecialchars($item["name"]) ?>
+                        <?= escapeStainHTML($item["name"]) ?>
                     </option>
-                <?php endforeach; ?>
+
+                <?php } ?>
 
             </select>
 
@@ -62,12 +87,19 @@ if (
             <select name="fabric" id="fabric">
                 <option value="">Select a fabric</option>
 
-                <?php foreach ($fabrics as $key => $item) : ?>
-                    <option value="<?= $key ?>"
+                <?php
+
+                // MODUL 3: PERULANGAN
+                // Menampilkan seluruh pilihan bahan.
+                foreach ($fabrics as $key => $item) {
+                ?>
+
+                    <option value="<?= escapeStainHTML($key) ?>"
                         <?= ($selectedFabric === $key) ? "selected" : "" ?>>
-                        <?= htmlspecialchars($item["name"]) ?>
+                        <?= escapeStainHTML($item["name"]) ?>
                     </option>
-                <?php endforeach; ?>
+
+                <?php } ?>
 
             </select>
 
@@ -75,29 +107,39 @@ if (
 
         </form>
 
-        <?php if ($treatment !== null) : ?>
+
+        <?php
+        
+        // MODUL 2: PERCABANGAN
+        // Menampilkan hasil jika kombinasi pilihan tersedia.
+        if ($treatment !== null) {
+        ?>
 
             <div class="treatment-result">
 
                 <h3>
-                    <?= htmlspecialchars($stains[$selectedStain]["name"]) ?>
+                    <?= escapeStainHTML($stains[$selectedStain]["name"]) ?>
                     Stain on
-                    <?= htmlspecialchars($fabrics[$selectedFabric]["name"]) ?>
+                    <?= escapeStainHTML($fabrics[$selectedFabric]["name"]) ?>
                 </h3>
 
                 <p>
-                    <?= htmlspecialchars($stains[$selectedStain]["description"]) ?>
+                    <?= escapeStainHTML($stains[$selectedStain]["description"]) ?>
                 </p>
 
                 <h4>Recommended Treatment</h4>
 
                 <p>
-                    <?= htmlspecialchars($treatment) ?>
+                    <?= escapeStainHTML($treatment) ?>
                 </p>
 
             </div>
 
-        <?php endif; ?>
+        <?php } elseif ($selectedStain !== "" || $selectedFabric !== "") { ?>
+
+            <p>Please select a valid stain and fabric type.</p>
+
+        <?php } ?>
 
     </main>
 
