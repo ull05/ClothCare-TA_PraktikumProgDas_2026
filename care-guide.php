@@ -59,31 +59,26 @@ function escapeCareHTML(string $text): string {
     <p class="detail-subtitle">
         Learn the basic ways to take care of your clothes.
     </p>
-
-    <form action="care-guide.php" method="GET">
+<!-- penambahan class care form sebagai penghubung antar elemen form dgn css, -->
+<!--jdi tampilannya bisa di atur scr khusus -->
+    <form action="care-guide.php" method="GET" class="care-form"> 
 
         <label for="fabric">Choose Fabric Type:</label>
-
-        <select name="fabric" id="fabric">
+<!-- nambah class care select Supaya dropdown bisa diatur tampilannya secara khusus,
+seperti padding, warna latar, border, dan bentuk sudut. -->
+        <select name="fabric" id="fabric" class="care-select">
             <option value="">Select a fabric</option>
 
-            <?php
-
-            // MODUL 3: PERULANGAN
-            // Menampilkan seluruh pilihan bahan dari array.
-            foreach ($fabrics as $key => $item) {
-            ?>
-
+            <?php foreach ($fabrics as $key => $item) { ?>
                 <option value="<?= escapeCareHTML($key) ?>"
                     <?= ($type === $key) ? "selected" : "" ?>>
                     <?= escapeCareHTML($item["name"]) ?>
                 </option>
-
             <?php } ?>
-
         </select>
-
-        <button type="submit">Show Guide</button>
+<!-- nambah class care button agar tombol
+ bisa diedit tampilannya di css -->
+        <button type="submit" class="care-button">Show Guide</button>
 
     </form>
 
@@ -93,10 +88,13 @@ function escapeCareHTML(string $text): string {
     // Menampilkan panduan sesuai bahan yang dipilih.
     if ($selectedFabric !== null) {
     ?>
-
-        <h2><?= escapeCareHTML($selectedFabric["name"]) ?> Care Guide</h2>
-
-        <div class="fabric-container">
+<!-- nambah care result title, agar bisa mengatur 
+margin atau jarak khusus pada judul hasil panduan -->
+        <h2 class="care-result-title">
+            <?= escapeCareHTML($selectedFabric["name"]) ?> Care Guide
+        </h2>
+ <!-- nambah care cards utk mngatur jarak khusus pada kartu care guide -->
+        <div class="fabric-container care-cards">
 
             <div class="fabric-card">
                 <h3>Washing Guide</h3>
@@ -117,7 +115,7 @@ function escapeCareHTML(string $text): string {
 
     <?php } else { ?>
 
-        <div class="fabric-container">
+        <div class="fabric-container care-cards">
 
             <div class="fabric-card">
                 <h3>Washing Guide</h3>

@@ -395,3 +395,58 @@ main {
 .machine-door.open {
     transform: rotate(-100deg);
 }
+
+
+/* CARE GUIDE */
+/*	Mengatur posisi label, dropdown, dan tombol*/
+.care-form {
+    display: flex;             /* Menyusun elemen secara fleksibel */
+    justify-content: center;   /* Memusatkan elemen horizontal */
+    align-items: center;       /* Memusatkan elemen vertikal */
+    flex-wrap: wrap;           /* Elemen bisa turun baris */
+    gap: 12px;                 /* Jarak antar-elemen */
+    margin: 30px 0 45px;       /* Jarak luar atas, kanan-kiri, bawah */
+}
+
+.care-select {
+    min-width: 180px;          /* Lebar minimum dropdown */
+    padding: 12px 15px;        /* Jarak isi dengan tepi */
+    border: 2px solid #00574e; /* Garis tepi */
+    border-radius: 12px;       /* Sudut membulat */
+    background-color: #cfffff; /* Warna latar */
+    color: #00574e;            /* Warna teks */
+    font-size: 14px;           /* Ukuran teks */
+    font-weight: bold;         /* Teks tebal */
+    cursor: pointer;           /* Kursor berbentuk tangan */
+    outline: none;             /* Menghilangkan outline bawaan */
+}
+
+.care-select:focus {
+    border-color: #003f38;     /* Warna border saat dipilih */
+    box-shadow: 0 0 0 3px rgba(0, 87, 78, 0.2);
+}
+
+.care-button {
+    padding: 12px 20px;        /* Ukuran ruang dalam tombol */
+    border: none;              /* Menghilangkan border */
+    border-radius: 8px;        /* Sudut membulat */
+    background-color: #00574e; /* Warna latar */
+    color: white;              /* Warna teks */
+    cursor: pointer;           /* Kursor berbentuk tangan */
+}
+
+.care-button:hover {
+    background-color: #003f38; /* Warna berubah saat disorot */
+}
+
+.care-result-title {
+    margin-top: 35px; /* Jarak atas judul hasil */
+}
+
+.care-cards {
+    margin-top: 35px; /* Jarak atas kumpulan kartu */
+}
+
+.care-form label {
+    font-weight: bold; /* Membuat label tebal */
+}
